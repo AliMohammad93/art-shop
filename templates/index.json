@@ -1,12 +1,12 @@
 {
   "sections": {
-    "rich-text": {
+    "intro": {
       "type": "rich-text",
       "blocks": {
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Browse our latest products",
+            "heading": "Remarkable original art from a new generation of makers.",
             "heading_size": "h1"
           }
         }
@@ -26,45 +26,84 @@
     "slideshow": {
       "type": "slideshow",
       "blocks": {
-        "slide-0": {
+        "slide": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/studio-hero-1.jpg",
+            "image_overlay_opacity": 0,
             "heading": "",
-            "heading_size": "medium",
+            "heading_size": "h1",
             "subheading": "",
             "button_label": "",
             "link": "",
             "button_style_secondary": false,
-            "box_align": "middle-center",
             "show_text_box": false,
+            "box_align": "middle-center",
             "text_alignment": "center",
-            "image_overlay_opacity": 0,
-            "color_scheme": "scheme-1",
-            "text_alignment_mobile": "center"
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/studio-hero-2.jpg",
+            "image_overlay_opacity": 10,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/studio-hero-3.jpg",
+            "image_overlay_opacity": 10,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
           }
         }
       },
       "block_order": [
-        "slide-0"
+        "slide",
+        "slide_2",
+        "slide_3"
       ],
       "settings": {
         "layout": "grid",
         "slide_height": "small",
         "slider_visual": "dots",
         "auto_rotate": true,
-        "change_slides_speed": 3,
+        "change_slides_speed": 5,
         "image_behavior": "none",
         "show_text_below": false,
-        "accessibility_info": "Slideshow about our brand."
+        "accessibility_info": "Slideshow of featured artworks"
       }
     },
-    "rich-text-1": {
+    "newest_heading": {
       "type": "rich-text",
       "blocks": {
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Featured products",
+            "heading": "See what just arrived",
             "heading_size": "h2"
           }
         }
@@ -81,7 +120,7 @@
         "padding_bottom": 0
       }
     },
-    "featured-collection": {
+    "newest": {
       "type": "featured-collection",
       "settings": {
         "title": "",
@@ -89,7 +128,7 @@
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "all",
+        "collection": "lina-haddad",
         "products_to_show": 3,
         "columns_desktop": 3,
         "full_width": false,
@@ -109,13 +148,13 @@
         "padding_bottom": 0
       }
     },
-    "image-with-text": {
+    "aesthetic": {
       "type": "image-with-text",
       "blocks": {
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Expertly curated, affordably priced to fit your every need.",
+            "heading": "Every work earns its place in a warm, modern collection.",
             "heading_size": "h1"
           }
         }
@@ -124,35 +163,36 @@
         "heading"
       ],
       "settings": {
-        "height": "adapt",
+        "image": "shopify://shop_images/studio-blossom.jpg",
+        "height": "small",
         "desktop_image_width": "small",
         "layout": "text_first",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
+        "image_behavior": "none",
         "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
         "section_color_scheme": "scheme-1",
         "color_scheme": "scheme-3",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
         "padding_top": 36,
         "padding_bottom": 0
       }
     },
-    "image-with-text-1": {
+    "collection_cta": {
       "type": "image-with-text",
       "blocks": {
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Shop new arrivals",
+            "heading": "Start or grow your collection",
             "heading_size": "h2"
           }
         },
         "button": {
           "type": "button",
           "settings": {
-            "button_label": "Shop all",
-            "button_link": "shopify://collections/all",
+            "button_label": "Explore",
+            "button_link": "shopify://collections/prints",
             "button_style_secondary": false
           }
         }
@@ -162,27 +202,278 @@
         "button"
       ],
       "settings": {
+        "image": "shopify://shop_images/studio-interior.jpg",
         "height": "adapt",
         "desktop_image_width": "large",
         "layout": "image_first",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
+        "image_behavior": "none",
         "content_layout": "no-overlap",
+        "desktop_content_position": "bottom",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
         "section_color_scheme": "scheme-1",
         "color_scheme": "scheme-3",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
         "padding_top": 0,
-        "padding_bottom": 56
+        "padding_bottom": 52
+      }
+    },
+    "objects_heading": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Chosen with care, priced with sense",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 28,
+        "padding_bottom": 12
+      }
+    },
+    "objects": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "art-objects",
+        "products_to_show": 3,
+        "columns_desktop": 3,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 12,
+        "padding_bottom": 32
+      }
+    },
+    "artists_heading": {
+      "type": "rich-text",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>SHOP BY ARTIST</p>"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Distinct voices to suit your rooms and your taste.",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "text",
+        "heading"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 84,
+        "padding_bottom": 84
+      }
+    },
+    "artists": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "jon-vale"
+          }
+        },
+        "featured_collection_2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "lina-haddad"
+          }
+        },
+        "featured_collection_3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "omar-nasser"
+          }
+        },
+        "featured_collection_4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "maya-rossi"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection",
+        "featured_collection_2",
+        "featured_collection_3",
+        "featured_collection_4"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 2,
+        "color_scheme": "scheme-3",
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 68
+      }
+    },
+    "newsletter_image": {
+      "type": "multicolumn",
+      "blocks": {
+        "column": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/studio-figure.jpg",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "half",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 68,
+        "padding_bottom": 0
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Stay in the loop",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Sign up for news of private views and fresh collections.</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email_form"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 12,
+        "padding_bottom": 84
+      }
+    },
+    "founder": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "We keep our selection small on purpose, so choosing feels easy. New works arrive often from artists we know and artists we have just met, and every one is picked by hand.",
+            "heading_size": "h2"
+          }
+        },
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "FROM OUR FOUNDER",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Read more",
+            "button_link": "/pages/about-us",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "caption",
+        "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/studio-portrait.jpg",
+        "height": "adapt",
+        "desktop_image_width": "small",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "bottom",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "scheme-3",
+        "padding_top": 0,
+        "padding_bottom": 76
       }
     }
   },
   "order": [
-    "rich-text",
+    "intro",
     "slideshow",
-    "rich-text-1",
-    "featured-collection",
-    "image-with-text",
-    "image-with-text-1"
+    "newest_heading",
+    "newest",
+    "aesthetic",
+    "collection_cta",
+    "objects_heading",
+    "objects",
+    "artists_heading",
+    "artists",
+    "newsletter_image",
+    "newsletter",
+    "founder"
   ]
 }
