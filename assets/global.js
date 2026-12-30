@@ -742,6 +742,7 @@ class SliderComponent extends HTMLElement {
     this.slider = this.querySelector('[id^="Slider-"]');
     this.sliderItems = this.querySelectorAll('[id^="Slide-"]');
     this.enableSliderLooping = false;
+    this.isRTL = document.documentElement.dir === 'rtl';
     this.currentPageElement = this.querySelector('.slider-counter--current');
     this.pageTotalElement = this.querySelector('.slider-counter--total');
     this.prevButton = this.querySelector('button[name="previous"]');
@@ -763,10 +764,15 @@ class SliderComponent extends HTMLElement {
     if (this.sliderItemsToShow.length < 2) return;
     this.sliderItemOffset = this.sliderItemsToShow[1].offsetLeft - this.sliderItemsToShow[0].offsetLeft;
     this.slidesPerPage = Math.floor(
-      (this.slider.clientWidth - this.sliderItemsToShow[0].offsetLeft) / this.sliderItemOffset
+      (this.slider.clientWidth - this.getStartOffset(this.sliderItemsToShow[0])) / Math.abs(this.sliderItemOffset)
     );
     this.totalPages = this.sliderItemsToShow.length - this.slidesPerPage + 1;
     this.update();
+  }
+
+  // Distance from the reading-start edge of the slider: left in LTR, right in RTL.
+  getStartOffset(element) {
+    return this.isRTL ? this.slider.clientWidth - element.offsetLeft - element.clientWidth : element.offsetLeft;
   }
 
   resetPages() {
@@ -814,8 +820,10 @@ class SliderComponent extends HTMLElement {
   }
 
   isSlideVisible(element, offset = 0) {
-    const lastVisibleSlide = this.slider.clientWidth + this.slider.scrollLeft - offset;
-    return element.offsetLeft + element.clientWidth <= lastVisibleSlide && element.offsetLeft >= this.slider.scrollLeft;
+    const scrolled = Math.abs(this.slider.scrollLeft);
+    const start = this.getStartOffset(element);
+    const lastVisibleSlide = this.slider.clientWidth + scrolled - offset;
+    return start + element.clientWidth <= lastVisibleSlide && start >= scrolled;
   }
 
   onButtonClick(event) {
@@ -910,7 +918,8 @@ class SlideshowComponent extends SliderComponent {
 
     if (isFirstSlide && event.currentTarget.name === 'previous') {
       this.slideScrollPosition =
-        this.slider.scrollLeft + this.sliderFirstItemNode.clientWidth * this.sliderItemsToShow.length;
+        this.slider.scrollLeft +
+        (this.isRTL ? -1 : 1) * this.sliderFirstItemNode.clientWidth * this.sliderItemsToShow.length;
     } else if (isLastSlide && event.currentTarget.name === 'next') {
       this.slideScrollPosition = 0;
     }
@@ -1061,7 +1070,8 @@ class SlideshowComponent extends SliderComponent {
     event.preventDefault();
     const slideScrollPosition =
       this.slider.scrollLeft +
-      this.sliderFirstItemNode.clientWidth *
+      (this.isRTL ? -1 : 1) *
+        this.sliderFirstItemNode.clientWidth *
         (this.sliderControlLinksArray.indexOf(event.currentTarget) + 1 - this.currentPage);
     this.slider.scrollTo({
       left: slideScrollPosition,

@@ -1,0 +1,63 @@
+/* Right-to-left adjustments that logical properties cannot express. Loaded for Arabic only. */
+
+/* Letter spacing breaks the joins between Arabic letters. */
+:root[dir='rtl'] * {
+  letter-spacing: 0 !important;
+}
+
+/* Arrows point the other way. */
+[dir='rtl'] .icon-arrow,
+[dir='rtl'] .slider-button .icon,
+[dir='rtl'] .pagination__item-arrow .icon {
+  scale: -1 1;
+}
+
+/* Drawers slide in from the opposite side. */
+[dir='rtl'] .menu-drawer {
+  transform: translateX(100%);
+}
+
+[dir='rtl'].js .menu-drawer__submenu {
+  transform: translateX(-100%);
+}
+
+[dir='rtl'] .drawer__inner {
+  transform: translateX(-100%);
+}
+
+[dir='rtl'].js .disclosure-has-popup:not(.menu-opening) .mobile-facets__inner {
+  transform: translateX(-105vw);
+}
+
+[dir='rtl'].js details:not(.menu-opening) > .mobile-facets__submenu {
+  transform: translateX(-100%);
+}
+
+[dir='rtl'] pickup-availability-drawer:not([open]) {
+  transform: translateX(-100%);
+}
+
+@media screen and (min-width: 990px) {
+  [dir='rtl'] .quantity-popover__info.global-settings-popup {
+    transform: translateX(100%);
+  }
+}
+
+/* Email addresses and phone numbers read left to right. */
+[dir='rtl'] input[type='email']:not(:placeholder-shown),
+[dir='rtl'] input[type='tel']:not(:placeholder-shown) {
+  direction: ltr;
+}
+
+/* Elements centered with left: 50% keep that anchor, so release the right edge. */
+[dir='rtl'] .cart-item__disclosure-tooltip,
+[dir='rtl'] .deferred-media__poster-button,
+[dir='rtl'] .image-with-text__media--placeholder > svg,
+[dir='rtl'] .quick-add-modal__content,
+[dir='rtl'] .email-signup-banner-background,
+[dir='rtl'] .product-popup-modal__content,
+[dir='rtl'] .product__modal-opener > .loading__spinner,
+[dir='rtl'] .button.loading > .loading__spinner,
+[dir='rtl'] .multicolumn-list__item.center .media--adapt img {
+  right: auto;
+}

@@ -1,0 +1,32 @@
+{%- comment -%}
+  Arabic storefront: right-to-left rules and the Amiri typeface.
+  Latin text keeps the theme fonts because Amiri is limited to Arabic characters.
+{%- endcomment -%}
+{%- capture arabic_range -%}
+  U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC
+{%- endcapture -%}
+<style>
+  @font-face {
+    font-family: 'Amiri Arabic';
+    src: url('{{ 'amiri-arabic-400.woff2' | asset_url }}') format('woff2');
+    font-weight: 100 500;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: {{ arabic_range }};
+  }
+
+  @font-face {
+    font-family: 'Amiri Arabic';
+    src: url('{{ 'amiri-arabic-700.woff2' | asset_url }}') format('woff2');
+    font-weight: 600 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: {{ arabic_range }};
+  }
+
+  :root {
+    --font-body-family: 'Amiri Arabic', {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    --font-heading-family: 'Amiri Arabic', {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+  }
+</style>
+{{ 'rtl.css' | asset_url | stylesheet_tag }}

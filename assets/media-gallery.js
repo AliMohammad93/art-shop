@@ -54,7 +54,7 @@ if (!customElements.get('media-gallery')) {
         this.preventStickyHeader();
         window.setTimeout(() => {
           if (!this.mql.matches || this.elements.thumbnails) {
-            activeMedia.parentElement.scrollTo({ left: activeMedia.offsetLeft });
+            this.scrollToStart(activeMedia.parentElement, activeMedia);
           }
           const activeMediaRect = activeMedia.getBoundingClientRect();
           // Don't scroll if the image is already in view
@@ -70,6 +70,14 @@ if (!customElements.get('media-gallery')) {
         this.announceLiveRegion(activeMedia, activeThumbnail.dataset.mediaPosition);
       }
 
+      scrollToStart(container, element) {
+        const isRTL = document.documentElement.dir === 'rtl';
+        const left = isRTL
+          ? element.offsetLeft + element.clientWidth - container.clientWidth
+          : element.offsetLeft;
+        container.scrollTo({ left });
+      }
+
       setActiveThumbnail(thumbnail) {
         if (!this.elements.thumbnails || !thumbnail) return;
 
@@ -79,7 +87,7 @@ if (!customElements.get('media-gallery')) {
         thumbnail.querySelector('button').setAttribute('aria-current', true);
         if (this.elements.thumbnails.isSlideVisible(thumbnail, 10)) return;
 
-        this.elements.thumbnails.slider.scrollTo({ left: thumbnail.offsetLeft });
+        this.scrollToStart(this.elements.thumbnails.slider, thumbnail);
       }
 
       announceLiveRegion(activeItem, position) {

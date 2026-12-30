@@ -28,8 +28,8 @@
 
   .footer__content-top {
     padding-bottom: 3rem;
-    padding-left: calc(4rem / var(--font-body-scale));
-    padding-right: calc(4rem / var(--font-body-scale));
+    padding-inline-start: calc(4rem / var(--font-body-scale));
+    padding-inline-end: calc(4rem / var(--font-body-scale));
   }
 }
 
@@ -58,8 +58,8 @@
   .footer__content-bottom {
     flex-wrap: wrap;
     padding-top: 0;
-    padding-left: 0;
-    padding-right: 0;
+    padding-inline-start: 0;
+    padding-inline-end: 0;
     row-gap: 1.5rem;
   }
 
@@ -96,14 +96,14 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding-left: 2rem;
-  padding-right: 2rem;
+  padding-inline-start: 2rem;
+  padding-inline-end: 2rem;
 }
 
 @media screen and (min-width: 750px) {
   .footer__column--info {
-    padding-left: 0;
-    padding-right: 0;
+    padding-inline-start: 0;
+    padding-inline-end: 0;
     align-items: flex-end;
   }
 }
@@ -138,7 +138,7 @@
 
 @media screen and (max-width: 749px) {
   .footer-block.footer-block--menu:only-child {
-    text-align: left;
+    text-align: start;
   }
 }
 
@@ -187,8 +187,8 @@
 @media screen and (min-width: 750px) {
   /* Pushes other components to the right of the flexbox */
   .footer-block__newsletter:not(:only-child) {
-    text-align: left;
-    margin-right: auto;
+    text-align: start;
+    margin-inline-end: auto;
   }
 
   .footer-block__newsletter:not(:only-child) .footer__newsletter {
@@ -197,7 +197,7 @@
   }
 
   .footer-block__newsletter:not(:only-child) .newsletter-form__message--success {
-    left: auto;
+    inset-inline-start: auto;
   }
 
   .footer__follow-on-shop {
@@ -206,8 +206,8 @@
   /* Follow on shop is the first button but it has siblings*/
   .footer__follow-on-shop:first-child:not(:last-child) {
     justify-content: flex-start;
-    margin-right: auto;
-    text-align: left;
+    margin-inline-end: auto;
+    text-align: start;
   }
 
   /*
@@ -216,7 +216,7 @@
   */
   .footer__follow-on-shop:not(:first-child):not(:last-child) {
     justify-content: flex-end;
-    text-align: right;
+    text-align: end;
   }
 }
 
@@ -297,7 +297,7 @@
 
 @media screen and (min-width: 750px) {
   .footer__content-bottom-wrapper:not(.footer__content-bottom-wrapper--center) .footer__copyright {
-    text-align: right;
+    text-align: end;
   }
 }
 
@@ -331,7 +331,7 @@
   }
 
   .footer-block__details-content > li:not(:last-child) {
-    margin-right: 1.5rem;
+    margin-inline-end: 1.5rem;
   }
 }
 
@@ -413,7 +413,7 @@
 }
 
 .footer-block__brand-info {
-  text-align: left;
+  text-align: start;
 }
 
 .footer-block:only-child .footer-block__brand-info {
@@ -421,8 +421,8 @@
 }
 
 .footer-block:only-child > .footer-block__brand-info > .footer-block__image-wrapper {
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline-start: auto;
+  margin-inline-end: auto;
 }
 
 .footer-block-image > img,
@@ -492,17 +492,17 @@
 @supports not (inset: 10px) {
   @media screen and (max-width: 749px) {
     .footer .grid {
-      margin-left: 0;
+      margin-inline-start: 0;
     }
   }
 
   @media screen and (min-width: 750px) {
     .footer__content-top .grid {
-      margin-left: -3rem;
+      margin-inline-start: -3rem;
     }
 
     .footer__content-top .grid__item {
-      padding-left: 3rem;
+      padding-inline-start: 3rem;
     }
   }
 }

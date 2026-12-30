@@ -104,8 +104,8 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 50rem;
-    right: 0;
+    inset-inline-start: 50rem;
+    inset-inline-end: 0;
     cursor: pointer;
   }
 
@@ -149,7 +149,7 @@
 
   .disclosures__summary > .icon-caret {
     position: absolute;
-    right: auto;
+    inset-inline-end: auto;
     inset-inline-end: 1.5rem;
     top: calc(50% - 0.75rem);
     width: 1.5rem;
